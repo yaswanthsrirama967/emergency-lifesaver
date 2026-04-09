@@ -14,7 +14,7 @@ const navItems = [
 ];
 
 export default function AppLayout() {
-  const { signOut, isAdmin, profile } = useAuth();
+  const { signOut, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 

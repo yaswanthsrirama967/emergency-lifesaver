@@ -44,11 +44,6 @@ export default function EmergencyRequest() {
     setLoading(false);
   };
 
-  const urgencyColors: Record<string, string> = {
-    critical: "text-red-600",
-    urgent: "text-orange-600",
-    normal: "text-green-600",
-  };
 
   return (
     <div className="max-w-lg mx-auto space-y-6">

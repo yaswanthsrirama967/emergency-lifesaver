@@ -1,8 +1,7 @@
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Droplets, Search, AlertTriangle, History, User, Heart } from "lucide-react";
+import { Search, AlertTriangle, History, User, Heart } from "lucide-react";
 
 export default function Home() {
   const { profile } = useAuth();
