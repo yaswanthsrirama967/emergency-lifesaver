@@ -14,16 +14,196 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      blood_requests: {
+        Row: {
+          blood_group: string
+          contact: string
+          created_at: string
+          hospital: string
+          id: string
+          location: string
+          notes: string | null
+          patient_name: string
+          status: string
+          updated_at: string
+          urgency: string
+          user_id: string
+        }
+        Insert: {
+          blood_group: string
+          contact: string
+          created_at?: string
+          hospital: string
+          id?: string
+          location?: string
+          notes?: string | null
+          patient_name: string
+          status?: string
+          updated_at?: string
+          urgency?: string
+          user_id: string
+        }
+        Update: {
+          blood_group?: string
+          contact?: string
+          created_at?: string
+          hospital?: string
+          id?: string
+          location?: string
+          notes?: string | null
+          patient_name?: string
+          status?: string
+          updated_at?: string
+          urgency?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      donation_history: {
+        Row: {
+          blood_group: string
+          created_at: string
+          date: string
+          donor_name: string
+          hospital: string | null
+          id: string
+          notes: string | null
+          request_id: string | null
+          user_id: string
+        }
+        Insert: {
+          blood_group: string
+          created_at?: string
+          date?: string
+          donor_name: string
+          hospital?: string | null
+          id?: string
+          notes?: string | null
+          request_id?: string | null
+          user_id: string
+        }
+        Update: {
+          blood_group?: string
+          created_at?: string
+          date?: string
+          donor_name?: string
+          hospital?: string | null
+          id?: string
+          notes?: string | null
+          request_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "donation_history_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "blood_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          available: boolean
+          blood_group: string
+          created_at: string
+          id: string
+          location: string
+          name: string
+          phone: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          available?: boolean
+          blood_group?: string
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          available?: boolean
+          blood_group?: string
+          created_at?: string
+          id?: string
+          location?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      request_responses: {
+        Row: {
+          created_at: string
+          id: string
+          request_id: string
+          responder_id: string
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          request_id: string
+          responder_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          request_id?: string
+          responder_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "request_responses_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "blood_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +330,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
